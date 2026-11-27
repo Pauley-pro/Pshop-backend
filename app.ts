@@ -10,7 +10,7 @@ const app: Application = express();
 
 app.use(
   cors({
-    origin: (process.env.CORS_ORIGIN ?? "https://pshop-drab.vercel.app").split(","),
+    origin: (process.env.CORS_ORIGIN ?? "https://pshop-frontend.vercel.app").split(","),
     credentials: true,
   })
 );
