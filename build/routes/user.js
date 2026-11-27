@@ -1,0 +1,27 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = __importDefault(require("express"));
+const auth_1 = require("../middleware/auth");
+const user_1 = require("../controllers/user");
+const router = express_1.default.Router();
+router.post("/create-user", user_1.createUser);
+router.post("/activation", user_1.activation);
+router.post("/login-user", user_1.loginUser);
+router.get("/getuser", auth_1.isAuthenticated, user_1.getuser);
+router.get("/logout", user_1.logout);
+router.put("/update-user-info", auth_1.isAuthenticated, user_1.updateUserInfo);
+router.put("/update-avatar", auth_1.isAuthenticated, user_1.updateAvatar);
+router.put("/update-user-addresses", auth_1.isAuthenticated, user_1.updateUserAddresses);
+router.delete("/delete-user-address/:id", auth_1.isAuthenticated, user_1.deleteUserAddress);
+router.put("/update-user-password", auth_1.isAuthenticated, user_1.updateUserPassword);
+router.get("/user-info/:id", user_1.userInfo);
+router.get("/admin-all-users", auth_1.isAuthenticated, (0, auth_1.isAdmin)("Admin"), user_1.adminAllUsers);
+router.delete("/delete-user/:id", auth_1.isAuthenticated, (0, auth_1.isAdmin)("Admin"), user_1.deleteUser);
+router.post("/forgot-password", user_1.forgotPassword);
+router.post("/verify-reset-code", user_1.verifyResetCode);
+router.put("/reset-password", user_1.resetPasswordWithCode);
+router.put("/reset-password/:token", user_1.resetPassword);
+exports.default = router;
