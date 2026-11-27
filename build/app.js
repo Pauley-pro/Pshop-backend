@@ -11,7 +11,7 @@ const error_1 = __importDefault(require("./middleware/error"));
 dotenv_1.default.config();
 const app = (0, express_1.default)();
 app.use((0, cors_1.default)({
-    origin: (process.env.CORS_ORIGIN ?? "https://pshop-drab.vercel.app").split(","),
+    origin: (process.env.CORS_ORIGIN ?? "https://pshop-frontend.vercel.app").split(","),
     credentials: true,
 }));
 // Product images are optimized in the browser before being sent as base64.
