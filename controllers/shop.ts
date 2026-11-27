@@ -296,8 +296,7 @@ export const getseller = catchAsyncErrors(async (req: any, res: Response, next: 
 // log out from shop
 export const logout = catchAsyncErrors(async (req: any, res: Response, next: NextFunction) => {
     try {
-      res.cookie("seller_token", null, {
-        expires: new Date(Date.now()),
+      res.clearCookie("seller_token", {
         httpOnly: true,
         sameSite: "none",
         secure: true,

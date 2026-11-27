@@ -157,8 +157,7 @@ export const getuser = catchAsyncErrors(async (req: any, res: Response, next: Ne
 // log out user
 export const logout = catchAsyncErrors(async (req: any, res: Response, next: NextFunction) => {
     try {
-      res.cookie("token", null, {
-        expires: new Date(Date.now()),
+      res.clearCookie("token", {
         httpOnly: true,
         sameSite: "none",
         secure: true,
