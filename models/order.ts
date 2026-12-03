@@ -46,6 +46,16 @@ const orderSchema = new mongoose.Schema({
     deliveredAt: {
         type: Date,
     },
+    statusHistory: [{
+        status: {
+            type: String,
+            required: true,
+        },
+        updatedAt: {
+            type: Date,
+            required: true,
+        },
+    }],
     createdAt:{
         type: Date,
         default: Date.now(),

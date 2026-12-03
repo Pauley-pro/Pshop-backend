@@ -39,6 +39,7 @@ exports.createOrder = (0, catchAsyncErrors_1.default)(async (req, res, next) => 
                 user,
                 totalPrice: shopTotal,
                 paymentInfo,
+                statusHistory: [{ status: "Processing", updatedAt: new Date() }],
             });
             orders.push(order);
         }
@@ -143,7 +144,10 @@ exports.updateOrderStatus = (0, catchAsyncErrors_1.default)(async (req, res, nex
             statusUpdate.deliveredAt = new Date();
             statusUpdate["paymentInfo.status"] = "Succeeded";
         }
-        const updatedOrder = await order_1.default.findOneAndUpdate({ _id: order._id, status: { $ne: requestedStatus } }, { $set: statusUpdate }, { new: true });
+        const updatedOrder = await order_1.default.findOneAndUpdate({ _id: order._id, status: { $ne: requestedStatus } }, {
+            $set: statusUpdate,
+            $push: { statusHistory: { status: requestedStatus, updatedAt: new Date() } },
+        }, { new: true });
         if (!updatedOrder) {
             return res.status(200).json({ success: true, order, message: "Order status was already updated." });
         }
@@ -169,6 +173,7 @@ exports.orderRefund = (0, catchAsyncErrors_1.default)(async (req, res, next) => 
             return next(new ErrorHandler_1.default("Order not found with this id", 400));
         }
         order.status = req.body.status;
+        order.statusHistory.push({ status: req.body.status, updatedAt: new Date() });
         await order.save({ validateBeforeSave: false });
         res.status(200).json({
             success: true,
@@ -188,6 +193,7 @@ exports.orderRefundSuccess = (0, catchAsyncErrors_1.default)(async (req, res, ne
             return next(new ErrorHandler_1.default("Order not found with this id", 400));
         }
         order.status = req.body.status;
+        order.statusHistory.push({ status: req.body.status, updatedAt: new Date() });
         await order.save();
         res.status(200).json({
             success: true,

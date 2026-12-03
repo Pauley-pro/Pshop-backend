@@ -41,6 +41,7 @@ export const createOrder = catchAsyncErrors(async (req: any, res: Response, next
           user,
           totalPrice: shopTotal,
           paymentInfo,
+          statusHistory: [{ status: "Processing", updatedAt: new Date() }],
         });
         orders.push(order);
       }
@@ -159,7 +160,10 @@ export const updateOrderStatus = catchAsyncErrors(async (req: any, res: Response
       }
       const updatedOrder = await Order.findOneAndUpdate(
         { _id: order._id, status: { $ne: requestedStatus } },
-        { $set: statusUpdate },
+        {
+          $set: statusUpdate,
+          $push: { statusHistory: { status: requestedStatus, updatedAt: new Date() } },
+        },
         { new: true }
       );
 
@@ -195,6 +199,7 @@ export const orderRefund = catchAsyncErrors(async (req: any, res: Response, next
       }
 
       order.status = req.body.status;
+      order.statusHistory.push({ status: req.body.status, updatedAt: new Date() });
 
       await order.save({ validateBeforeSave: false });
 
@@ -218,6 +223,7 @@ export const orderRefundSuccess = catchAsyncErrors(async (req: any, res: Respons
       }
 
       order.status = req.body.status;
+      order.statusHistory.push({ status: req.body.status, updatedAt: new Date() });
 
       await order.save();
 
